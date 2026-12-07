@@ -2,18 +2,15 @@
 <html lang="en" data-base="/massachusetts-eats">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YfPxYBJDc639ac4gHFGjFpJLVatKf6JcrBZeF/tuACM='; style-src 'sha256-NPBkfzfds/cHJUUZFax/AxMoDLanVgI6KXkv3bIKr1w='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-fndNMle+0fZN1lZIaf+U0jCjXkwc8qxevJB/BxhA+NQ='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bay State Eats: Massachusetts Restaurants &amp; Clam Shacks</title>
-<meta name="description" content="A free iPhone and iPad guide to 15,519 Massachusetts restaurants, with hand-checked clam shacks, roast beef, North End trattorias and dim sum.">
+<meta name="description" content="A free guide to 15,519 Massachusetts restaurants, with hand-checked clam shacks, North Shore roast beef, North End trattorias and Chinatown dim sum.">
 <link rel="canonical" href="https://nickstrom5.github.io/massachusetts-eats/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#1f3a5f">
-<!-- Smart App Banner: once the App Store Connect record exists, replace APP_ID with the numeric Apple ID and uncomment.
-<meta name="apple-itunes-app" content="app-id=APP_ID">
--->
 <meta property="og:title" content="Bay State Eats: Massachusetts Restaurants &amp; Clam Shacks">
-<meta property="og:description" content="A free iPhone and iPad guide to 15,519 Massachusetts restaurants, with hand-checked clam shacks, roast beef, North End trattorias and dim sum.">
+<meta property="og:description" content="A free guide to 15,519 Massachusetts restaurants, with hand-checked clam shacks, North Shore roast beef, North End trattorias and Chinatown dim sum.">
 <meta property="og:url" content="https://nickstrom5.github.io/massachusetts-eats/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bay State Eats">
@@ -24,7 +21,7 @@
 <meta property="og:image:alt" content="Bay State Eats: Clam shacks, roast beef &amp; dim sum. Massachusetts restaurants, with hand-checked clam shacks, North Shore roast beef, Chinatown dim sum and classic diners.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bay State Eats: Massachusetts Restaurants &amp; Clam Shacks">
-<meta name="twitter:description" content="A free iPhone and iPad guide to 15,519 Massachusetts restaurants, with hand-checked clam shacks, roast beef, North End trattorias and dim sum.">
+<meta name="twitter:description" content="A free guide to 15,519 Massachusetts restaurants, with hand-checked clam shacks, North Shore roast beef, North End trattorias and Chinatown dim sum.">
 <meta name="twitter:image" content="https://nickstrom5.github.io/massachusetts-eats/og.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313294B'/%3E%3Cpath d='M9.6 26.6C9.6 37.5 16 44.8 24.3 44.8L39.7 44.8C48 44.8 54.4 37.5 54.4 26.6Z' fill='%23F7F2E6'/%3E%3Crect x='11.4' y='33.6' width='41.2' height='2.9' fill='%239E1B32'/%3E%3Cellipse cx='32' cy='26.6' rx='22.4' ry='3.5' fill='%23E9D7A4'/%3E%3Cellipse cx='26.2' cy='24.2' rx='3.2' ry='2.4' fill='%23E2B25A'/%3E%3Cellipse cx='38.4' cy='23.5' rx='3.2' ry='2.4' fill='%23E2B25A'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="/massachusetts-eats/favicon-32.png">
@@ -88,10 +85,6 @@
   .step { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
   .step .n { flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--orange); color: var(--on-orange); font-weight: 800; display: grid; place-items: center; }
   .step p { margin: 4px 0 0; color: var(--ink2); }
-  .shots { display: flex; gap: 14px; overflow-x: auto; margin: 0 -20px; padding: 4px 20px 14px; scroll-snap-type: x proximity; list-style: none; }
-  .shots li { flex: 0 0 auto; width: 210px; scroll-snap-align: start; }
-  .shots img { display: block; width: 210px; height: auto; border-radius: 24px; border: 1px solid var(--rule); background: var(--surface2); }
-  .shots p { font-size: 14px; color: var(--muted); margin: 8px 2px 0; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
   .card h3 { font: 800 21px/1.1 var(--head-font); letter-spacing: .01em; }
@@ -171,26 +164,6 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "MobileApplication",
-   "@id": "https://nickstrom5.github.io/massachusetts-eats/#app",
-   "name": "Bay State Eats: Massachusetts",
-   "alternateName": [
-    "Bay State Eats",
-    "Bay State Eats: Clam Shacks, Roast Beef \u0026 Dim Sum"
-   ],
-   "description": "A free guide to 15,519 Massachusetts restaurants, with hand-checked lists of clam shacks and lobster rolls, North Shore roast beef, the North End, Chinatown dim sum and bakeries, classic diners, Portuguese kitchens and historic taverns, Cambridge's inspection records, and 45 MICHELIN and James Beard honorees. Sort by distance, open Apple Maps' live card for hours and photos, and save places on your phone.",
-   "url": "https://nickstrom5.github.io/massachusetts-eats/",
-   "image": "https://nickstrom5.github.io/massachusetts-eats/og.png",
-   "operatingSystem": "iOS, iPadOS",
-   "applicationCategory": "TravelApplication",
-   "applicationSubCategory": "Food \u0026 Drink",
-   "inLanguage": "en",
-   "publisher": {
-    "@id": "https://nickstrom5.github.io/massachusetts-eats/#org"
-   },
-   "screenshot": "https://nickstrom5.github.io/massachusetts-eats/img/screen-home.png"
-  },
-  {
    "@type": "Organization",
    "@id": "https://nickstrom5.github.io/massachusetts-eats/#org",
    "name": "Bay State Eats",
@@ -219,10 +192,8 @@
    "@type": "WebSite",
    "@id": "https://nickstrom5.github.io/massachusetts-eats/#website",
    "name": "Bay State Eats",
-   "alternateName": [
-    "Bay State Eats app"
-   ],
    "url": "https://nickstrom5.github.io/massachusetts-eats/",
+   "description": "A free guide to 15,519 Massachusetts restaurants, with hand-checked lists of clam shacks and lobster rolls, North Shore roast beef, the North End, Chinatown dim sum and bakeries, classic diners, Portuguese kitchens and historic taverns, Cambridge's inspection records, and 45 MICHELIN and James Beard honorees.",
    "inLanguage": "en",
    "publisher": {
     "@id": "https://nickstrom5.github.io/massachusetts-eats/#org"
@@ -242,7 +213,7 @@
    "name": "Is Bay State Eats free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Completely: no price, no ads, no in-app purchases and no account to create. It's an iPhone and iPad app on its way to the App Store, with no Android version yet; until it's out, the web search here works in any browser."
+    "text": "Completely: no price, no ads and no account to create. It's a website, so it works in any browser, on any phone or computer. The same guide is in Eats Ranked for iPhone and iPad, coming soon to the App Store."
    }
   },
   {
@@ -266,7 +237,7 @@
    "name": "How do I check a Massachusetts restaurant's inspection?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Each city's or town's board of health inspects its restaurants, and there's no statewide record or grade. Cambridge publishes its inspections as open data, so Cambridge places in the app show the latest one, in the city's own terms and dated. Boston places link to the city's own inspection search. We compute no grade."
+    "text": "Each city's or town's board of health inspects its restaurants, and there's no statewide record or grade. Cambridge publishes its inspections as open data, so Cambridge places in the web search show the latest one, in the city's own terms and dated. Boston places link to the city's own inspection search. We compute no grade."
    }
   },
   {
@@ -274,7 +245,7 @@
    "name": "Does it show which places serve alcohol?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Only in Somerville, which publishes its restaurant licenses with alcohol as open data. Everywhere else the city or town licensing board keeps the list, so the app doesn't say either way."
+    "text": "Only in Somerville, which publishes its restaurant licenses with alcohol as open data. Everywhere else the city or town licensing board keeps the list, so this site doesn't say either way."
    }
   },
   {
@@ -282,7 +253,7 @@
    "name": "Does it show ratings and reviews?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not from us. Tapping a place opens Apple Maps' own card inside the app, with Apple's current ratings, hours, photos and directions. None of our lists is sorted by anyone's rating."
+    "text": "Not from us. In the web search, each place links to Apple Maps, which has Apple's current ratings, hours, photos and directions. None of our lists is sorted by anyone's rating."
    }
   },
   {
@@ -290,7 +261,7 @@
    "name": "Does it need my location?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Location only matters for putting the nearest places first. If you share it, it stays on your iPhone or iPad and never reaches us, and the app works fine without it. On this website, Near me reads your location inside your browser and nowhere else."
+    "text": "No. Location only matters for putting the nearest places first, and the search works fine without it. If you share it, Near me reads your location inside your browser and nowhere else; it never reaches us."
    }
   },
   {
@@ -321,11 +292,11 @@
   <div class="stripes" aria-hidden="true"><svg viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="24" fill="#f7f2e6"/><polygon points="0,19.0 0,13.5 20,11.7 40,10.3 60,9.6 80,9.6 100,10.5 120,12.0 140,13.8 160,15.5 180,16.8 200,17.4 220,17.3 240,16.3 260,14.8 280,13.0 300,11.3 320,10.0 340,9.5 360,9.8 380,10.9 400,12.5 420,14.3 440,15.9 460,17.1 480,17.5 500,17.1 520,15.9 540,14.3 560,12.5 580,10.9 600,9.8 620,9.5 640,10.0 660,11.3 680,13.0 700,14.8 720,16.3 740,17.3 760,17.4 780,16.8 800,15.5 820,13.8 840,12.0 860,10.5 880,9.6 900,9.6 920,10.3 940,11.7 960,13.5 960,19.0" fill="#13294b" fill-opacity=".45"/><polygon points="0,19.0 0,13.3 20,12.9 40,13.7 60,15.2 80,16.7 100,17.5 120,17.1 140,15.7 160,14.2 180,13.1 200,13.1 220,14.1 240,15.7 260,17.0 280,17.5 300,16.8 320,15.3 340,13.8 360,13.0 380,13.2 400,14.5 420,16.1 440,17.3 460,17.4 480,16.4 500,14.9 520,13.5 540,12.9 560,13.5 580,14.9 600,16.5 620,17.4 640,17.2 660,16.0 680,14.4 700,13.2 720,13.0 740,13.8 760,15.4 780,16.8 800,17.5 820,17.0 840,15.6 860,14.0 880,13.0 900,13.1 920,14.2 940,15.8 960,17.1 960,19.0" fill="#13294b"/><polygon points="960,19.0 960,17.1 1080,17.1 1140,15.2 1170,8.5 1158,1.9 1116,0.0 1062,0.9 1068,3.8 1110,4.2 1122,8.5 1098,12.2 1044,12.5 960,11.4" fill="#13294b"/><rect x="0" y="19" width="1200" height="5" fill="#9e1b32"/></svg></div>
   <main id="main">
   <section class="hero">
-    <p class="kicker">Bay State Eats: Clam shacks, roast beef & dim sum for iPhone and iPad</p>
+    <p class="kicker">Bay State Eats: Clam shacks, roast beef & dim sum</p>
     <h1>Massachusetts restaurants, clam shacks to dim sum</h1>
     <p class="lede">Looking for fried clams on the Essex marsh, a three-way roast beef in Revere, a cannoli in the North End or dim sum in Chinatown? Bay State Eats starts with lists we checked place by place, adds the MICHELIN and James Beard honorees and Cambridge's inspection records, and maps 15,519 restaurants, cafés, bars and bakeries in 327 Massachusetts cities and towns.</p>
-    <div class="cta-row"><a class="btn store-btn" href="mailto:nick@eatsranked.com?subject=Bay%20State%20Eats%20early%20access&amp;body=Send%20me%20the%20TestFlight%20link."><span class="store-label">Ask for early access</span></a><a class="btn btn-ghost" href="/massachusetts-eats/explore/">Search on the web</a><span class="pill store-note">No charge, no ads, no sign-in. The App Store release is on its way.</span></div>
-    <ul class="stats" aria-label="What's in the app">
+    <div class="cta-row"><a class="btn" href="/massachusetts-eats/explore/">Search Massachusetts restaurants</a><span class="pill">No charge, no ads, no sign-in. Also in <a href="https://eatsranked.com/#app" rel="noopener">Eats Ranked for iPhone and iPad</a>, coming soon to the App Store.</span></div>
+    <ul class="stats" aria-label="What's in the guide">
       <li><b>75</b><span>hand-checked places</span></li>
       <li><b>45</b><span>MICHELIN &amp; James Beard honorees</span></li>
       <li><b>327</b><span>cities and towns</span></li>
@@ -346,16 +317,9 @@
       <li class="step"><div class="n" aria-hidden="true">3</div><div><h3>Head out.</h3><p>Check today's hours and photos on Apple Maps' card, call ahead, get directions, or save the place for the next trip.</p></div></li>
     </ol>
   </section>
-
-  <section id="screens">
-    <h2>Inside the app</h2>
-    <ul class="shots" tabindex="0" aria-label="Bay State Eats app screenshots">
-      <li><picture><source srcset="/massachusetts-eats/img/screen-home.webp" type="image/webp"><img src="/massachusetts-eats/img/screen-home.png" alt="The Bay State Eats home screen: a search box and guide cards for Clam Shacks &amp; Lobster Rolls, North Shore Roast Beef, North End Italian and more, each with its count of places." width="480" height="1043" loading="lazy" decoding="async"></picture><p>A guide for each Massachusetts craving.</p></li><li><picture><source srcset="/massachusetts-eats/img/screen-clams.webp" type="image/webp"><img src="/massachusetts-eats/img/screen-clams.png" alt="The hand-checked clam shack and lobster roll list in Bay State Eats, nearest first, with each place&#x27;s town and distance." width="480" height="1043" loading="lazy" decoding="async"></picture><p>Clam shacks nearest you.</p></li><li><picture><source srcset="/massachusetts-eats/img/screen-detail.webp" type="image/webp"><img src="/massachusetts-eats/img/screen-detail.png" alt="Union Oyster House in Bay State Eats: its address, historic tavern tag, its 1826 founding year, a button for Apple Maps&#x27; ratings, hours and photos, Directions and Call buttons, a small map and the hand-checked notes." width="480" height="1043" loading="lazy" decoding="async"></picture><p>Each place, hand-checked notes and all.</p></li><li><picture><source srcset="/massachusetts-eats/img/screen-map.webp" type="image/webp"><img src="/massachusetts-eats/img/screen-map.png" alt="The Bay State Eats map around downtown Boston, with pins and numbered clusters and filter buttons for Massachusetts picks and honors." width="480" height="1043" loading="lazy" decoding="async"></picture><p>The map, by guide.</p></li><li><picture><source srcset="/massachusetts-eats/img/screen-chinatown.webp" type="image/webp"><img src="/massachusetts-eats/img/screen-chinatown.png" alt="The hand-checked Chinatown dim sum and bakery list in Bay State Eats, with each place&#x27;s address." width="480" height="1043" loading="lazy" decoding="async"></picture><p>Dim sum and egg tarts.</p></li>
-    </ul>
-  </section>
   <section id="guides">
     <h2>Massachusetts food guides</h2>
-    <p class="sub">The app's lists with enough places have their own page here, free to read.</p>
+    <p class="sub">Each list with enough places has its own page here, free to read.</p>
     <div class="grid2">
       <a class="card gc gc-clams" href="/massachusetts-eats/massachusetts-clam-shacks-lobster-rolls.html"><b>20</b><h3>Clam shacks &amp; lobster rolls</h3><p>20 hand-checked places, Essex to Provincetown.</p></a><a class="card gc gc-beef" href="/massachusetts-eats/massachusetts-north-shore-roast-beef.html"><b>5</b><h3>North Shore roast beef</h3><p>5 hand-checked places for the three-way.</p></a><a class="card gc gc-northend" href="/massachusetts-eats/boston-north-end-italian.html"><b>19</b><h3>North End Italian</h3><p>19 hand-checked places and the cannoli after.</p></a><a class="card gc gc-chinatown" href="/massachusetts-eats/boston-chinatown-dim-sum-bakeries.html"><b>11</b><h3>Chinatown dim sum &amp; bakeries</h3><p>11 hand-checked places for dim sum and egg tarts.</p></a><a class="card gc gc-diners" href="/massachusetts-eats/massachusetts-classic-diners.html"><b>8</b><h3>Classic diners</h3><p>8 hand-checked places, Worcester's lunch cars and more.</p></a><a class="card gc gc-portuguese" href="/massachusetts-eats/massachusetts-portuguese-restaurants.html"><b>4</b><h3>Portuguese</h3><p>4 hand-checked places, Fall River to the South End.</p></a><a class="card gc gc-taverns" href="/massachusetts-eats/massachusetts-historic-taverns-inns.html"><b>8</b><h3>Historic taverns &amp; inns</h3><p>8 hand-checked places, from 1716.</p></a>
       <a class="card gc gc-oldest" href="/massachusetts-eats/massachusetts-oldest-restaurants.html"><b>7</b><h3>Massachusetts&#x27;s oldest restaurants</h3><p>7 places open since 1960 or earlier.</p></a>
@@ -372,28 +336,28 @@
 
   <section id="pricing">
     <h2>Free, with no catch</h2>
-    <p class="sub">The app costs nothing, shows no ads and sells nothing inside, and there's no account to make. The lists ship inside the app, so they open right away and keep working when the signal drops out on the Cape.</p>
+    <p class="sub">Bay State Eats costs nothing, shows no ads and sells nothing, and there's no account to make. The guides and the search are open to anyone with a browser. The Eats Ranked app keeps a state's lists on the phone, so they still open when the signal drops out on the Cape.</p>
   </section>
 
   <section id="privacy">
-    <h2>What stays on your phone</h2>
-    <p class="sub">Bay State Eats collects nothing about you: no sign-in, no analytics, no ads. Location, if you turn it on, only puts the nearest places first, and your saved places are kept on the phone or iPad. The website has no cookies and no trackers. <a href="/massachusetts-eats/privacy.html">The privacy policy</a> has the details.</p>
+    <h2>What stays in your browser</h2>
+    <p class="sub">Bay State Eats collects nothing about you: no sign-in, no analytics, no ads, no cookies and no trackers. Location, if you share it, only puts the nearest places first, and it is read inside your browser; the places you save are kept there too. <a href="/massachusetts-eats/privacy.html">The privacy policy</a> has the details.</p>
   </section>
 
   <section id="faq">
     <h2>Questions</h2>
-    <details><summary>Is Bay State Eats free?</summary><p>Completely: no price, no ads, no in-app purchases and no account to create. It&#x27;s an iPhone and iPad app on its way to the App Store, with no Android version yet; until it&#x27;s out, the web search here works in any browser.</p></details><details><summary>Where do the lists come from?</summary><p>Three kinds of source. The clam shack, roast beef, North End, Chinatown, diner, Portuguese, historic tavern and oldest-places lists are our own research from fall 2026, with a dated 2025 or 2026 source or a visitor bureau&#x27;s own guide or listing behind each place. Cambridge&#x27;s and Somerville&#x27;s permits and Cambridge&#x27;s inspections are public records. The wider directory of 15,519 restaurants starts from open map listings (Overture Maps), filtered to the kinds those two cities&#x27; lists confirmed most often.</p></details><details><summary>Where can I get a lobster roll?</summary><p>Our clam shack and lobster roll list has 20 hand-checked places, from Woodman&#x27;s of Essex and Neptune Oyster in the North End to the Cape&#x27;s harbor shacks in Hyannis, Eastham and Provincetown. In the web search, the list puts the nearest first once you share your location.</p></details><details><summary>How do I check a Massachusetts restaurant&#x27;s inspection?</summary><p>Each city&#x27;s or town&#x27;s board of health inspects its restaurants, and there&#x27;s no statewide record or grade. Cambridge publishes its inspections as open data, so Cambridge places in the app show the latest one, in the city&#x27;s own terms and dated. Boston places link to the city&#x27;s own inspection search. We compute no grade.</p></details><details><summary>Does it show which places serve alcohol?</summary><p>Only in Somerville, which publishes its restaurant licenses with alcohol as open data. Everywhere else the city or town licensing board keeps the list, so the app doesn&#x27;t say either way.</p></details><details><summary>Does it show ratings and reviews?</summary><p>Not from us. Tapping a place opens Apple Maps&#x27; own card inside the app, with Apple&#x27;s current ratings, hours, photos and directions. None of our lists is sorted by anyone&#x27;s rating.</p></details><details><summary>Does it need my location?</summary><p>No. Location only matters for putting the nearest places first. If you share it, it stays on your iPhone or iPad and never reaches us, and the app works fine without it. On this website, Near me reads your location inside your browser and nowhere else.</p></details><details><summary>A place has closed, or something&#x27;s wrong. How do I tell you?</summary><p>Write to nick@eatsranked.com with the place&#x27;s name, its town and what changed. Corrections ship with the next data update.</p></details>
+    <details><summary>Is Bay State Eats free?</summary><p>Completely: no price, no ads and no account to create. It&#x27;s a website, so it works in any browser, on any phone or computer. The same guide is in Eats Ranked for iPhone and iPad, coming soon to the App Store.</p></details><details><summary>Where do the lists come from?</summary><p>Three kinds of source. The clam shack, roast beef, North End, Chinatown, diner, Portuguese, historic tavern and oldest-places lists are our own research from fall 2026, with a dated 2025 or 2026 source or a visitor bureau&#x27;s own guide or listing behind each place. Cambridge&#x27;s and Somerville&#x27;s permits and Cambridge&#x27;s inspections are public records. The wider directory of 15,519 restaurants starts from open map listings (Overture Maps), filtered to the kinds those two cities&#x27; lists confirmed most often.</p></details><details><summary>Where can I get a lobster roll?</summary><p>Our clam shack and lobster roll list has 20 hand-checked places, from Woodman&#x27;s of Essex and Neptune Oyster in the North End to the Cape&#x27;s harbor shacks in Hyannis, Eastham and Provincetown. In the web search, the list puts the nearest first once you share your location.</p></details><details><summary>How do I check a Massachusetts restaurant&#x27;s inspection?</summary><p>Each city&#x27;s or town&#x27;s board of health inspects its restaurants, and there&#x27;s no statewide record or grade. Cambridge publishes its inspections as open data, so Cambridge places in the web search show the latest one, in the city&#x27;s own terms and dated. Boston places link to the city&#x27;s own inspection search. We compute no grade.</p></details><details><summary>Does it show which places serve alcohol?</summary><p>Only in Somerville, which publishes its restaurant licenses with alcohol as open data. Everywhere else the city or town licensing board keeps the list, so this site doesn&#x27;t say either way.</p></details><details><summary>Does it show ratings and reviews?</summary><p>Not from us. In the web search, each place links to Apple Maps, which has Apple&#x27;s current ratings, hours, photos and directions. None of our lists is sorted by anyone&#x27;s rating.</p></details><details><summary>Does it need my location?</summary><p>No. Location only matters for putting the nearest places first, and the search works fine without it. If you share it, Near me reads your location inside your browser and nowhere else; it never reaches us.</p></details><details><summary>A place has closed, or something&#x27;s wrong. How do I tell you?</summary><p>Write to nick@eatsranked.com with the place&#x27;s name, its town and what changed. Corrections ship with the next data update.</p></details>
   </section>
 
   <section id="download" class="final">
     <h2>Find your next lobster roll</h2>
-    <p class="sub">The iPhone and iPad app is almost here, and it's free. Ask for early access.</p>
-    <div class="cta-row"><a class="btn store-btn" href="mailto:nick@eatsranked.com?subject=Bay%20State%20Eats%20early%20access&amp;body=Send%20me%20the%20TestFlight%20link."><span class="store-label">Ask for early access</span></a></div>
+    <p class="sub">Everything here works in your browser today. The same Massachusetts guide is in <a href="https://eatsranked.com/#app" rel="noopener">Eats Ranked for iPhone and iPad</a>, one free app with the state guides inside, coming soon to the App Store.</p>
+    <div class="cta-row"><a class="btn" href="/massachusetts-eats/explore/">Search Massachusetts restaurants</a><a class="btn btn-ghost" href="https://eatsranked.com/#app" rel="noopener">About the Eats Ranked app</a></div>
   </section>
   </main>
   <footer>
     <nav aria-label="Footer">
-      <a href="/massachusetts-eats/">Bay State Eats app</a>
+      <a href="/massachusetts-eats/">Bay State Eats home</a>
       <a href="/massachusetts-eats/explore/">Search Massachusetts restaurants</a>
       <a href="/massachusetts-eats/massachusetts-clam-shacks-lobster-rolls.html">Clam shacks &amp; lobster rolls</a>
       <a href="/massachusetts-eats/massachusetts-north-shore-roast-beef.html">North Shore roast beef</a>
@@ -406,26 +370,15 @@
       <a href="/massachusetts-eats/massachusetts-restaurant-inspections.html">Checking an inspection</a>
       <a href="/massachusetts-eats/massachusetts-oldest-restaurants.html">Oldest restaurants</a>
       <a href="/massachusetts-eats/cities/">Cities and towns</a>
+      <a href="https://eatsranked.com/#app" rel="noopener">Eats Ranked app</a>
       <a href="/massachusetts-eats/privacy.html">Privacy policy</a>
       <a href="/massachusetts-eats/terms.html">Terms of use</a>
       <a href="mailto:nick@eatsranked.com">Email us</a>
     </nav>
     <p>Place data: hand-checked research by Bay State Eats (fall 2026), from dated 2025-26 pages and the visitor bureaus' own guides and listings; the City of Cambridge's food permits and sanitary inspections (open data, PDDL) and the City of Somerville's food permits and licenses (open data, ODbL); the MICHELIN Guide's selection and the James Beard Foundation's awards, as facts; Overture Maps Foundation places (CDLA Permissive 2.0) and addresses (open address sources under permissive licenses, docs.overturemaps.org/attribution); map outlines © OpenStreetMap contributors, Overture Maps Foundation (ODbL). Not affiliated with or endorsed by the Commonwealth of Massachusetts, the Department of Public Health, any city or town or its board of health or licensing board (including Boston, Cambridge and Somerville), the Massachusetts Office of Travel and Tourism or any visitor bureau, any restaurant or chain, Michelin or the James Beard Foundation. MICHELIN and the MICHELIN Guide are trademarks of Michelin; James Beard Foundation and James Beard Award are trademarks of the James Beard Foundation. Places open and close, so check before you go.</p>
-    <p>© 2026 Bay State Eats. Part of <a href="https://eatsranked.com/" rel="noopener">Eats Ranked</a>, restaurant apps state by state.</p>
+    <p>© 2026 Bay State Eats. Part of <a href="https://eatsranked.com/" rel="noopener">Eats Ranked</a>, free restaurant guides state by state.</p>
     <p>Created by <a href="https://work-with-nick.com/" rel="author">Nick Soderstrom</a>.</p>
   </footer>
 </div>
-<script>
-  // Once the App Store listing exists, paste its URL here (looks like https://apps.apple.com/app/id123456789).
-  // Every button switches from "Ask for early access" to "Download on the App Store" automatically (then use Apple's badge artwork,
-  // see store_button() in scripts/make-site.py). Also fill in the apple-itunes-app meta tag in <head> on every page, and put the
-  // MobileApplication "offers" back in the landing page's JSON-LD (re-run scripts/make-site.py after editing it there).
-  var APP_STORE_URL = "";
-  if (APP_STORE_URL) {
-    document.querySelectorAll(".store-btn").forEach(function (b) { b.href = APP_STORE_URL; b.rel = "noopener"; });
-    document.querySelectorAll(".store-label").forEach(function (l) { l.textContent = "Download on the App Store"; });
-    document.querySelectorAll(".store-note").forEach(function (n) { n.textContent = "Free for iPhone and iPad."; });
-  }
-</script>
 </body>
 </html>
