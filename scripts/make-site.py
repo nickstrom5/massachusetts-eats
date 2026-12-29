@@ -49,7 +49,7 @@ BRAND = "Bay State Eats"
 TAGLINE = "Clam shacks, roast beef & dim sum"
 EMAIL = "nick@eatsranked.com"   # Nick, 2026-10-12: the site's contact address (Cloudflare Email Routing)
 PUBLISHED = "2026-11-06"        # the site's first publication (Article datePublished)
-SITE_REV = "2026-11-19"         # the last change to this generator's own copy or code: bump it when you change the words
+SITE_REV = "2026-12-29"         # the last change to this generator's own copy or code: bump it when you change the words
 POLICY_UPDATED = "2026-11-19"   # privacy policy and terms: bump only when their text changes
 PRIVACY_UPDATED = "2026-11-19"  # the privacy policy alone (11-19: the app is Eats Ranked, with its own policy on the hub)
 # The app. This site is the Massachusetts guide on the web. On iPhone and iPad the same guide is inside Eats Ranked, the one app that
@@ -84,7 +84,12 @@ assert DETAIL_SRC, "data/app/detail-*.json are missing"
 def merged(r):
     """One place with its detail fields (phone, website; county records and inspection history where a state has them) put back."""
     out = dict(r)
-    out.update(DETAIL_SRC.get(r["id"]) or {})
+    d = dict(DETAIL_SRC.get(r["id"]) or {})
+    # the detail file's "in" is the inspection history ({"n", "h", "c": the codes}); the core's "in" is the latest result [jurisdiction, result, date]:
+    # keep both (the history once overwrote the latest result, so no result reached the site)
+    if "in" in d:
+        out["in_hist"] = d.pop("in")
+    out.update(d)
     return out
 
 
@@ -158,6 +163,12 @@ def blocked_site(u):
     return None
 
 
+# Inspection results this website leaves out, by place id: pipeline/results_left_out.json says why. The result goes, the place stays.
+LEFT_OUT = json.load(open(f"{ROOT}/pipeline/results_left_out.json"))
+_changed = LEFT_OUT.get("changed_since") or {"through": {}, "places": []}   # counts only while this is still the same copy of the agency's data
+HELD = set(LEFT_OUT["other_business"]) | {k for k in _changed["places"] if _changed["through"].items() <= (D.get("inspections_through") or {}).items()}
+
+
 class P:
     """One place, with the same meaning the app gives each field (MassachusettsEats/Models/Place.swift)."""
 
@@ -190,8 +201,11 @@ class P:
         self.lic = r.get("lic") or []   # county records: [[list, number, type]]
         self.beer = r.get("liq") == 1    # an on-premises alcohol license (Somerville's "Restaurant (with alcohol)" only)
         self.area = r.get("ar") or None   # the postal name: a Boston neighborhood or a village
-        ins = r.get("in") if isinstance(r.get("in"), list) else None   # [jurisdiction, result index, date]: none in Massachusetts
+        ins = r.get("in") if isinstance(r.get("in"), list) else None   # [jurisdiction, result index, date]
         self.ins = (RESULTS[ins[1]], ins[2]) if ins and len(ins) >= 3 and 0 <= ins[1] < len(RESULTS) else None
+        self.ins_left_out = bool(self.ins) and r["id"] in HELD
+        if self.ins_left_out:
+            self.ins = None   # the result goes, the place stays
 
     def featured_key(self):
         # the app's "Featured first": honored places, then documented founding year, then name
@@ -211,6 +225,11 @@ class P:
 
 PLACES = [P(r) for r in RECS]
 REST = [p for p in PLACES if not p.venue]
+# Stop the build when a result in data/app/places.json wouldn't reach the site: the detail file's history once overwrote every one of
+# them (see merged()), and the pages said "0 restaurants". Only the results left out on purpose may be missing.
+_lost = [p.name for r, p in zip(D["places"], PLACES) if r.get("in") and not p.venue and not p.ins_left_out
+         and (p.ins or ())[:2] != (RESULTS[r["in"][1]], r["in"][2])]
+assert not _lost, f"{len(_lost):,} inspection results in data/app/places.json don't reach the site, see merged(): {', '.join(_lost[:5])}"
 
 GUIDE_TAGS = [("clams", CLAMS), ("beef", BEEF), ("northend", NORTHEND), ("chinatown", CHINATOWN), ("diners", DINERS),
               ("portuguese", PORTUGUESE), ("taverns", TAVERNS)]
@@ -597,8 +616,7 @@ def place_item(p, anchors=None, show_fn=False, honors=False):
         facts.append(f"<b>Since</b> {e(str(p.founded))}")
     if p.season:
         facts.append(f"<b>Season:</b> {e(p.season)}")
-    if p.ins:   # Cambridge's own latest record, in its words and dated: never a grade
-        facts.append(f"<b>Latest inspection:</b> {e(p.ins[0])}, {e(hdate(p.ins[1]))}")
+    # (no inspection result in a guide list: Cambridge's latest record is on the place in the web app, in its words and dated)
     kinds = []
     if p.mi:
         kinds.append(('<span class="tag tag-mi">', e(MI[p.mi])))
@@ -948,7 +966,7 @@ body = f"""{nav}
   </section>
   <section id="lookup">
     <h2>What {BRAND} does show</h2>
-    <p>Cambridge places show their latest inspection, and Boston places link to the city's search. The rest is hand-checked research and MICHELIN and James Beard honors.</p>
+    <p>Most Cambridge places show their latest inspection, and Boston places link to the city's search. The rest is hand-checked research and MICHELIN and James Beard honors.</p>
     <p class="fine">{other_guides("/" + INS_PATH)}</p>
   </section>
   </main>"""
@@ -1194,7 +1212,7 @@ for i, p in enumerate(WEB):
     if p.site:
         d["w"] = p.site
     if p.ins:   # Cambridge's latest record, its date and the codes cited, shown on the place only (never in a list or a sort)
-        d["ins"] = list(p.ins) + [list((r.get("in") or {}).get("c") or []) if isinstance(r.get("in"), dict) else []]
+        d["ins"] = list(p.ins) + [list((r.get("in_hist") or {}).get("c") or [])]
     if d:
         shards[dk][str(i)] = d
 assert len(set(ids)) == len(ids), "place ids must be unique (saved places and #p= links use them)"
@@ -1203,7 +1221,8 @@ for f in glob.glob(f"{DOCS}/data/detail*.json"):   # files from an older layout 
 # columns that are mostly empty (hand-checked and honored facts) go as [[index, value], ...] instead of 17,000 nulls
 sparse = {k: [[i, v] for i, v in enumerate(cols.pop(k)) if v is not None]
           for k in list(cols) if sum(v is not None for v in cols[k]) < len(WEB) * 0.05}
-core = {"generated": D["generated"], "permits_updated": PERMITS_UPDATED,
+assert sum("ins" in x for s in shards.values() for x in s.values()) == sum(1 for p in REST if p.ins), "a result is missing from the web app's data"
+core = {"generated": D["generated"], "permits_updated": PERMITS_UPDATED, "ins_through": INS_THROUGH,
         "n": len(WEB), "cities": CITIES, "cuisines": CUISINES, "counties": COUNTIES + ["Massachusetts"],
         "brands": D["brands"], "srcs": D["srcs"], "calibration": CAL, "cols": cols, "sparse": sparse,
         "dfiles": [f if dk in shards else None for dk, f in enumerate(DFILES)]}   # null: that county has no extras, so no file
@@ -1374,7 +1393,7 @@ faq = [
     ("Is Bay State Eats free?", f"Completely: no price, no ads and no account to create. It's a website, so it works in any browser, on any phone or computer. The same guide is in Eats Ranked for iPhone and iPad, {APP_WHEN}."),
     ("Where do the lists come from?", f"Three kinds of source. The clam shack, roast beef, North End, Chinatown, diner, Portuguese, historic tavern and oldest-places lists are our own research from {CHECKED}, with a dated 2025 or 2026 source or a visitor bureau's own guide or listing behind each place. Cambridge's and Somerville's permits and Cambridge's inspections are public records. The wider directory of {N_REST:,} restaurants starts from open map listings (Overture Maps), filtered to the kinds those two cities' lists confirmed most often."),
     ("Where can I get a lobster roll?", f"Our clam shack and lobster roll list has {len(CLAM_L)} hand-checked places, from Woodman's of Essex and Neptune Oyster in the North End to the Cape's harbor shacks in Hyannis, Eastham and Provincetown. In the web search, the list puts the nearest first once you share your location."),
-    ("How do I check a Massachusetts restaurant's inspection?", "Each city's or town's board of health inspects its restaurants, and there's no statewide record or grade. Cambridge publishes its inspections as open data, so Cambridge places in the web search show the latest one, in the city's own terms and dated. Boston places link to the city's own inspection search. We compute no grade."),
+    ("How do I check a Massachusetts restaurant's inspection?", "Each city's or town's board of health inspects its restaurants, and there's no statewide record or grade. Cambridge publishes its inspections as open data, so most Cambridge places in the web search show the latest one, in the city's own terms and dated. Boston places link to the city's own inspection search. We compute no grade."),
     ("Does it show which places serve alcohol?", "Only in Somerville, which publishes its restaurant licenses with alcohol as open data. Everywhere else the city or town licensing board keeps the list, so this site doesn't say either way."),
     ("Does it show ratings and reviews?", "Not from us. In the web search, each place links to Apple Maps, which has Apple's current ratings, hours, photos and directions. None of our lists is sorted by anyone's rating."),
     ("Does it need my location?", "No. Location only matters for putting the nearest places first, and the search works fine without it. If you share it, Near me reads your location inside your browser and nowhere else; it never reaches us."),
@@ -1588,6 +1607,9 @@ if noindexed:
 print(f"restaurants {N_REST:,} in {N_TOWNS} towns | official {N_OFFICIAL:,} | hand-checked on a guide {N_HC} | "
       + " | ".join(f"{k} {len(v)}" for k, v in L.items()) + f" | oldest {len(OLD_L)} | honors {len(HON_L)} | serves alcohol (state license) {len(BEER_L):,}")
 print("city pages:", ", ".join(CITY_PAGES), "| no page (listed places):", CITY_SKIPPED)
+print(f"inspection results: {sum(1 for p in REST if p.ins):,} on the site, left out:", "; ".join(
+    p.name + (f" (new result {p.r['in'][2]}: look again)" if LEFT_OUT["other_business"].get(p.r["id"], p.r["in"][2]) != p.r["in"][2] else "")
+    for p in REST if p.ins_left_out) or "none", "| entries without a result to leave out:", ", ".join(sorted(HELD - {p.r["id"] for p in REST if p.ins_left_out})) or "none")
 print(f"website blocklist: {len(BLOCKLIST)} entries, {len(BLOCKED_LINKS)} links dropped:", "; ".join(f"{n} {u}" for n, u in BLOCKED_LINKS) or "none")
 for k, (r, g) in SIZES.items():
     print(f"  {k}: {r / 1024:,.0f} KB raw, {g / 1024:,.0f} KB gzip")

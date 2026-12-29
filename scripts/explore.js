@@ -299,7 +299,9 @@
   const inspectionSection = (d, p) => section("Health inspections", Array.isArray(d.ins) && d.ins.length >= 2
     ? kv("Latest inspection", `${d.ins[0]} · ${fmtDate(d.ins[1])}`)
       + (Array.isArray(d.ins[2]) && d.ins[2].length ? kv(d.ins[2].length === 1 ? "Code cited" : "Codes cited", d.ins[2].join(", ")) : "")
-      + `<p class="ex-fine">Cambridge's own record of its latest inspection: it found no violations or cited the codes listed. It's the city's record, not a grade, and an older one may not reflect the place today.</p><p><a href="${CAM_URL}" rel="noopener" target="_blank">Cambridge's inspection records</a></p>`
+      + `<p class="ex-fine">Cambridge's own record of the latest inspection in our copy of its open data${META.through ? `, which runs through ${esc(fmtDate(META.through))}` : ""}: it found no violations or cited the codes listed, and the city's data also says when a violation was corrected. It's the city's record, not a grade, and an older one may not reflect the place today.</p><p><a href="${CAM_URL}" rel="noopener" target="_blank">Cambridge's inspection records</a></p>`
+    : p.c === "Cambridge"
+      ? `<p class="ex-fine">Cambridge publishes its inspections as open data, but this place isn't matched to one, so this site shows no result and computes no grade.</p><p><a href="${CAM_URL}" rel="noopener" target="_blank">Cambridge's inspection records</a></p>`
     : p.c === "Boston"
       ? `<p class="ex-fine">Boston's Inspectional Services posts its restaurant inspections on its own search page; its open-data copy can't be read automatically, so this site shows no result and computes no grade.</p><p><a href="${BOS_URL}" rel="noopener" target="_blank">Boston's inspection search</a></p>`
       : `<p class="ex-fine">Each Massachusetts city and town's board of health inspects its restaurants, and this town publishes no inspection results as data, so this site shows none and computes no grade.</p>`);
@@ -582,7 +584,7 @@
     if (PAGE_VER && typeof d.ver !== "string") throw new Error("core.json from before versioning");
     DV = typeof d.ver === "string" ? d.ver : "";
     GENERATED = d.generated; CAL = d.calibration || {}; SOURCES = d.srcs || []; DETAIL_FILES = d.dfiles || [];
-    META = { permits: d.permits_updated };
+    META = { permits: d.permits_updated, through: d.ins_through };
     const n = d.n, towns = new Map(), C = { ...d.cols };
     for (const [k, pairs] of Object.entries(d.sparse || {})) {   // mostly-empty columns arrive as [[index, value], ...]
       const col = new Array(n).fill(null);

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-19",
+ "generated": "2026-12-29",
  "domain": "https://nickstrom5.github.io/massachusetts-eats",
  "restaurants": 15519,
  "places_incl_hidden": 15908,
@@ -88,12 +88,12 @@
  "noindex_pages": [],
  "web_app_data_bytes": {
   "data/core.json": {
-   "raw": 1226725,
-   "gzip": 238389
+   "raw": 1226752,
+   "gzip": 238414
   },
   "data/detail-barnstable-county.json": {
    "raw": 52136,
-   "gzip": 13264
+   "gzip": 13263
   },
   "data/detail-berkshire-county.json": {
    "raw": 20548,
@@ -101,7 +101,7 @@
   },
   "data/detail-bristol-county.json": {
    "raw": 72670,
-   "gzip": 17753
+   "gzip": 17754
   },
   "data/detail-dukes-county.json": {
    "raw": 7146,
@@ -109,7 +109,7 @@
   },
   "data/detail-essex-county.json": {
    "raw": 98945,
-   "gzip": 24640
+   "gzip": 24641
   },
   "data/detail-franklin-county.json": {
    "raw": 8843,
@@ -117,19 +117,19 @@
   },
   "data/detail-hampden-county.json": {
    "raw": 52990,
-   "gzip": 12646
+   "gzip": 12645
   },
   "data/detail-hampshire-county.json": {
    "raw": 22398,
    "gzip": 5703
   },
   "data/detail-middlesex-county.json": {
-   "raw": 263012,
-   "gzip": 52422
+   "raw": 295577,
+   "gzip": 57295
   },
   "data/detail-nantucket-county.json": {
    "raw": 4713,
-   "gzip": 1225
+   "gzip": 1226
   },
   "data/detail-norfolk-county.json": {
    "raw": 87052,
@@ -137,7 +137,7 @@
   },
   "data/detail-plymouth-county.json": {
    "raw": 65640,
-   "gzip": 15919
+   "gzip": 15920
   },
   "data/detail-suffolk-county.json": {
    "raw": 126710,
@@ -149,7 +149,7 @@
   },
   "data/ids.json": {
    "raw": 201775,
-   "gzip": 117043
+   "gzip": 117042
   },
   "data/ma_shapes.json": {
    "raw": 43017,

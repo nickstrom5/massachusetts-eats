@@ -2,7 +2,7 @@
 <html lang="en" data-base="/massachusetts-eats">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tvgpuaoBdHqytssNnfyLUMtBJxiD+jSTNaMDIXcpU4Q='; style-src 'sha256-hEzbcxvAA7goN5afQqc26ZG9JU6dHeuW5oJs+RTsxMM='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rmwkszdmj2KLJTitwbFLccMD6i1HSOgigeXD2riyGBM='; style-src 'sha256-hEzbcxvAA7goN5afQqc26ZG9JU6dHeuW5oJs+RTsxMM='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Massachusetts Restaurant Search: Map, Clam Shacks &amp; More</title>
 <meta name="description" content="Look up 15,519 Massachusetts restaurants by name, town, neighborhood, street or dish, and map 75 hand-checked places from clam shacks to dim sum.">
@@ -306,7 +306,7 @@
   </section>
   <p id="ex-loading" hidden>Loading the restaurant list…</p>
   <noscript><p>The search needs JavaScript. The guides work without it: <a href="/massachusetts-eats/massachusetts-clam-shacks-lobster-rolls.html">clam shacks &amp; lobster rolls</a>, <a href="/massachusetts-eats/massachusetts-north-shore-roast-beef.html">north Shore roast beef</a>, <a href="/massachusetts-eats/boston-north-end-italian.html">north End Italian</a>, <a href="/massachusetts-eats/boston-chinatown-dim-sum-bakeries.html">chinatown dim sum &amp; bakeries</a>, <a href="/massachusetts-eats/massachusetts-classic-diners.html">classic diners</a>, <a href="/massachusetts-eats/massachusetts-portuguese-restaurants.html">portuguese</a>, <a href="/massachusetts-eats/massachusetts-historic-taverns-inns.html">historic taverns &amp; inns</a>, <a href="/massachusetts-eats/massachusetts-restaurant-inspections.html">checking an inspection</a>.</p></noscript>
-  <div id="ex-app" hidden data-ver="6edee35490f7">
+  <div id="ex-app" hidden data-ver="e3ac87cc9d89">
     <div class="ex-controls">
       <div class="ex-guides" role="group" aria-label="Guides"><button type="button" data-g="clams" aria-pressed="false">Clam shacks &amp; lobster rolls</button><button type="button" data-g="beef" aria-pressed="false">North Shore roast beef</button><button type="button" data-g="northend" aria-pressed="false">North End Italian</button><button type="button" data-g="chinatown" aria-pressed="false">Chinatown dim sum &amp; bakeries</button><button type="button" data-g="diners" aria-pressed="false">Classic diners</button><button type="button" data-g="portuguese" aria-pressed="false">Portuguese</button><button type="button" data-g="taverns" aria-pressed="false">Historic taverns &amp; inns</button><button type="button" data-g="honors" aria-pressed="false">MICHELIN &amp; James Beard</button><button type="button" data-g="oldest" aria-pressed="false">Oldest</button><button type="button" data-g="all" aria-pressed="false">All restaurants</button><button type="button" data-g="saved" aria-pressed="false">Saved</button></div>
       <div class="ex-row1">
@@ -640,7 +640,9 @@
   const inspectionSection = (d, p) => section("Health inspections", Array.isArray(d.ins) && d.ins.length >= 2
     ? kv("Latest inspection", `${d.ins[0]} · ${fmtDate(d.ins[1])}`)
       + (Array.isArray(d.ins[2]) && d.ins[2].length ? kv(d.ins[2].length === 1 ? "Code cited" : "Codes cited", d.ins[2].join(", ")) : "")
-      + `<p class="ex-fine">Cambridge's own record of its latest inspection: it found no violations or cited the codes listed. It's the city's record, not a grade, and an older one may not reflect the place today.</p><p><a href="${CAM_URL}" rel="noopener" target="_blank">Cambridge's inspection records</a></p>`
+      + `<p class="ex-fine">Cambridge's own record of the latest inspection in our copy of its open data${META.through ? `, which runs through ${esc(fmtDate(META.through))}` : ""}: it found no violations or cited the codes listed, and the city's data also says when a violation was corrected. It's the city's record, not a grade, and an older one may not reflect the place today.</p><p><a href="${CAM_URL}" rel="noopener" target="_blank">Cambridge's inspection records</a></p>`
+    : p.c === "Cambridge"
+      ? `<p class="ex-fine">Cambridge publishes its inspections as open data, but this place isn't matched to one, so this site shows no result and computes no grade.</p><p><a href="${CAM_URL}" rel="noopener" target="_blank">Cambridge's inspection records</a></p>`
     : p.c === "Boston"
       ? `<p class="ex-fine">Boston's Inspectional Services posts its restaurant inspections on its own search page; its open-data copy can't be read automatically, so this site shows no result and computes no grade.</p><p><a href="${BOS_URL}" rel="noopener" target="_blank">Boston's inspection search</a></p>`
       : `<p class="ex-fine">Each Massachusetts city and town's board of health inspects its restaurants, and this town publishes no inspection results as data, so this site shows none and computes no grade.</p>`);
@@ -923,7 +925,7 @@
     if (PAGE_VER && typeof d.ver !== "string") throw new Error("core.json from before versioning");
     DV = typeof d.ver === "string" ? d.ver : "";
     GENERATED = d.generated; CAL = d.calibration || {}; SOURCES = d.srcs || []; DETAIL_FILES = d.dfiles || [];
-    META = { permits: d.permits_updated };
+    META = { permits: d.permits_updated, through: d.ins_through };
     const n = d.n, towns = new Map(), C = { ...d.cols };
     for (const [k, pairs] of Object.entries(d.sparse || {})) {   // mostly-empty columns arrive as [[index, value], ...]
       const col = new Array(n).fill(null);
